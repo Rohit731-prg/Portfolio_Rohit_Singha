@@ -7,7 +7,7 @@ import Skills from "./Components/Skills"
 
 function App() {
   return (
-    <main className="bg-primary">
+    <main className="bg-paper">
       <Header />
       <Home />
       <About />

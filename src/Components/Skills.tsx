@@ -1,135 +1,96 @@
-// import gsap from "gsap";
-// import { useGSAP } from "@gsap/react";
 import {
-  FaDotCircle,
-  FaHtml5,
   FaCss3Alt,
-  FaReact,
-  FaNodeJs,
   FaGithub,
+  FaHtml5,
+  FaNodeJs,
+  FaReact,
 } from "react-icons/fa";
 import { DiJavascript } from "react-icons/di";
-import { SiTypescript, SiExpress, SiMongodb, SiRedux } from "react-icons/si";
+import { SiExpress, SiMongodb, SiTypescript } from "react-icons/si";
 import { RiTailwindCssFill } from "react-icons/ri";
-import { useRef } from "react";
-import type { ReactNode } from "react";
 
-interface skillSchema {
-  icon: ReactNode;
-  name: string;
-  lavel: string;
-}
+const skillLists = [
+  { icon: <FaHtml5 />, name: "HTML5" },
+  { icon: <FaCss3Alt />, name: "CSS3" },
+  { icon: <DiJavascript />, name: "JavaScript" },
+  { icon: <SiTypescript />, name: "TypeScript" },
+  { icon: <FaReact />, name: "React.js" },
+  { icon: <FaNodeJs />, name: "Node.js" },
+  { icon: <SiExpress />, name: "Express.js" },
+  { icon: <SiMongodb />, name: "MongoDB" },
+  { icon: <RiTailwindCssFill />, name: "Tailwind CSS" },
+  { icon: <FaGithub />, name: "Git & GitHub" },
+];
+
+const experience = [
+  {
+    period: "2025 — Present",
+    role: "Full-Time Developer",
+    company: "SocialDrive",
+    detail:
+      "Building and maintaining production web applications, implementing robust APIs, authentication flows, and data-driven interfaces.",
+  },
+  {
+    period: "2024 — 2025",
+    role: "Developer Intern",
+    company: "SocialDrive",
+    detail:
+      "Contributed to full-stack projects using React, Zustand, Node.js, Express, MongoDB, REST APIs, Cloudinary, and transactional messaging.",
+  },
+  {
+    period: "2024 — Present",
+    role: "Independent Developer",
+    company: "Personal & client projects",
+    detail:
+      "Designed and deployed complete applications while strengthening performance, accessibility, maintainability, and modern web practices.",
+  },
+];
 
 function Skills() {
-  const containerRef = useRef(null);
-
-  const skillLists: skillSchema[] = [
-    { icon: <FaHtml5 />, name: "HTML5", lavel: "Advanced" },
-    { icon: <FaCss3Alt />, name: "CSS3", lavel: "Advanced" },
-    { icon: <DiJavascript />, name: "JavaScript", lavel: "Advanced" },
-    { icon: <SiTypescript />, name: "TypeScript", lavel: "Intermediate" },
-    { icon: <FaReact />, name: "React.js", lavel: "Advanced" },
-    { icon: <FaNodeJs />, name: "Node.js", lavel: "Advanced" },
-    { icon: <SiExpress />, name: "Express.js", lavel: "Advanced" },
-    { icon: <SiMongodb />, name: "MongoDB", lavel: "Advanced" },
-    { icon: <SiRedux />, name: "Zustand", lavel: "Intermediate" },
-    { icon: <RiTailwindCssFill />, name: "Tailwind CSS", lavel: "Advanced" },
-    { icon: <FaGithub />, name: "Git & GitHub", lavel: "Intermediate" },
-  ];
-
-  // useGSAP(() => {
-  //   const skillsTL = gsap.timeline();
-  //   gsap.from(containerRef.current, {
-  //   })
-  // }, []);
-
   return (
-    <main className="font-inter bg-primary text-white px-4 sm:px-8 md:px-16 lg:px-32 py-10">
-      <p className="text-3xl md:text-4xl font-semibold mb-8">Skills</p>
+    <section id="section3" className="bg-navy py-24 text-white md:py-32">
+      <div className="section-shell">
+        <div>
+          <p className="eyebrow !text-[#69bdb3]">Capabilities</p>
+          <h2 className="section-title !text-white">Skills & experience</h2>
+        </div>
 
-      <div
-        ref={containerRef}
-        className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6"
-      >
-        {skillLists.map((item, index) => (
-          <div
-
-            key={`${item.name}-${index}`}
-            className="flex items-center gap-4 p-5 rounded-xl border-[1.5px] border-gray-600 bg-gray-700 shadow-md transition-all duration-300 ease-in-out transform hover:scale-105 hover:bg-gray-600 hover:shadow-xl hover:border-gray-400"
-          >
-            <div className="text-3xl">{item.icon}</div>
-            <div>
-              <p className="text-lg font-semibold">{item.name}</p>
-              <p className="text-sm text-gray-300">{item.lavel}</p>
-            </div>
-          </div>
-        ))}
-      </div>
-
-
-      {/* Experience Section */}
-      <section className="mt-20">
-        <p className="text-3xl md:text-4xl font-semibold mb-10">Experience</p>
-
-        <div className="space-y-14">
-          {[
-            {
-              title: "Independent Learner",
-              org: "",
-              duration: "Apr 2024 – Present",
-              points: [
-                "Built and deployed several personal and client-side projects to strengthen full-stack capabilities.",
-                "Focused on improving performance, accessibility, and maintainable code in MERN-based apps.",
-                "Continuously learning new tools and applying modern web standards with real-world outcomes.",
-              ],
-            },
-            {
-              title: "Intern @ SocialDrive",
-              org: "Social Drive",
-              duration: "Oct 2024 – Jun 2025",
-              points: [
-                "Contributed to real-world, production-ready applications as part of the development team.",
-                "Delivered 3+ full-stack projects using React, Tailwind, Zustand, Node.js, Express, and MongoDB.",
-                "Integrated features like JWT authentication, REST APIs, Cloudinary media handling, and transactional messaging using Tilow.",
-              ],
-            },
-            {
-              title: "Full-Time Employee @ SocialDrive",
-              org: "Social Drive",
-              duration: "July 2025 – Present",
-              points: [
-                "Contributed to real-world, production-ready applications as part of the development team.",
-                "Delivered 3+ full-stack projects using React, Tailwind, Zustand, Node.js, Express, and MongoDB.",
-                "Integrated features like JWT authentication, REST APIs, Cloudinary media handling, and transactional messaging using Tilow.",
-              ],
-            },
-          ].map((exp, i) => (
+        <div className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          {skillLists.map((item) => (
             <div
-              key={i}
-              className="bg-gray-800 border border-gray-600 rounded-xl p-6 shadow-md hover:shadow-lg transition"
+              key={item.name}
+              className="group flex min-h-24 items-center gap-4 rounded-xl border border-white/10 bg-white/[0.045] px-5 transition-all hover:-translate-y-1 hover:border-[#69bdb3]/60 hover:bg-white/[0.08]"
             >
-              <div className="flex justify-between items-start flex-wrap gap-2">
-                <div>
-                  <p className="text-xl font-semibold text-white">
-                    {exp.title}
-                  </p>
-                  {exp.org && (
-                    <p className="text-lg mt-1 text-gray-200">{exp.org}</p>
-                  )}
-                  <p className="text-sm text-gray-400">{exp.duration}</p>
-                </div>
-                <FaDotCircle className="text-white mt-1" />
-              </div>
-              <ul className="list-disc ml-6 mt-4 space-y-2 text-gray-300 text-sm leading-relaxed">
-                {exp.points.map((point, index) => (
-                  <li key={index}>{point}</li>
-                ))}
-              </ul>
+              <span className="text-3xl text-[#69bdb3] transition-transform group-hover:scale-110">
+                {item.icon}
+              </span>
+              <p className="font-display text-sm font-bold">{item.name}</p>
             </div>
           ))}
         </div>
-      </section>
-    </main>
+
+        <div className="mt-20">
+          <p className="font-display text-sm font-bold uppercase tracking-[0.16em] text-[#69bdb3]">
+            Professional journey
+          </p>
+          <div className="mt-7 border-t border-white/10">
+            {experience.map((item) => (
+              <article
+                key={`${item.company}-${item.period}`}
+                className="grid gap-4 border-b border-white/10 py-7 md:grid-cols-[180px_260px_1fr]"
+              >
+                <p className="text-sm font-semibold text-white/45">{item.period}</p>
+                <div>
+                  <h3 className="font-display text-lg font-bold">{item.role}</h3>
+                  <p className="mt-1 text-sm font-semibold text-[#69bdb3]">{item.company}</p>
+                </div>
+                <p className="text-sm leading-7 text-white/65">{item.detail}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
 

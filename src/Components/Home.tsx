@@ -1,71 +1,86 @@
-import { useGSAP } from "@gsap/react";
-import useScroller from "../store/scroll";
-import gsap from "gsap";
-import { SplitText } from "gsap/all";
-
-gsap.registerPlugin(SplitText);
+import { FiArrowDownRight, FiArrowUpRight, FiCheckCircle } from "react-icons/fi";
+import pic from "../assets/pic.png";
 
 function Home() {
-  useGSAP(() => {
-    gsap.from("#pic", {
-      x: 100,
-      opacity: 0,
-      duration: 1.5,
-      ease: "power2.out",
-    });
+  const scrollTo = (id: string) =>
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
 
-    gsap.from("#head", {
-      x: -100,
-      opacity: 0,
-      duration: 1.5,
-      ease: "power2.out",
-      stagger: 0.5,
-    });
-
-    document.fonts.ready.then(() => {
-      const textSplit = new SplitText("#btn", { type: "chars" });
-
-      gsap.from(textSplit.chars, {
-        y: 50,
-        opacity: 0,
-        duration: 1.5,
-        ease: "power2.out",
-        stagger: 0.1,
-      });
-    });
-  }, []);
   return (
-    <main
-      id="section1"
-      className="bg-primary flex flex-row items-center justify-center pt-24 pb-20 text-white font-inter px-40"
-    >
-      <section className="w-2/3 pr-10">
-        <p id="head" className="">
-          Hello, My name is
-        </p>
-        <p id="head" className="text-3xl md:text-4xl font-semibold mb-10">
-          Rohit Singha
-        </p>
+    <main id="section1" className="hero-grid overflow-hidden border-b border-slate-200/70">
+      <section className="section-shell grid min-h-[calc(100vh-72px)] items-center gap-12 py-16 lg:grid-cols-[1.15fr_0.85fr] lg:py-20">
+        <div className="max-w-3xl">
+          <div className="mb-7 flex items-center gap-3">
+            <span className="h-2.5 w-2.5 rounded-full bg-teal shadow-[0_0_0_6px_rgba(20,125,115,0.10)]" />
+            <p className="text-sm font-bold uppercase tracking-[0.14em] text-slate-500">
+              Available for opportunities
+            </p>
+          </div>
 
-        <p id="head" className="text-sm md:text-base text-gray-400 my-3">
-          Full-stack MERN developer, BCA graduate, currently building web apps
-          at SocialDrive. Passionate about clean UI & robust backend. Planning
-          to pursue MCA to deepen my knowledge and skills further.
-        </p>
-        <button
-          id="btn"
-          onClick={() => useScroller.getState().explore()}
-          className="border-2 border-white rounded-full px-10 py-3 text-2xl font-semibold my-10 hover:bg-white hover:text-black transition-all duration-300 ease-in-out"
-        >
-          Explore More
-        </button>
+          <p className="mb-3 text-lg font-semibold text-teal">Hello, I&apos;m Rohit.</p>
+          <h1 className="font-display text-[clamp(3rem,7vw,6.25rem)] font-extrabold leading-[0.95] tracking-[-0.065em] text-ink">
+            I build digital
+            <br />
+            <span className="text-teal">experiences.</span>
+          </h1>
+          <p className="mt-7 max-w-xl text-lg leading-8 text-slate-600">
+            Full-stack MERN developer crafting reliable, high-performance web applications
+            with thoughtful interfaces and scalable backend systems.
+          </p>
+
+          <div className="mt-9 flex flex-wrap gap-3">
+            <button
+              onClick={() => scrollTo("section4")}
+              className="group inline-flex items-center gap-3 rounded-full bg-navy px-6 py-3.5 text-sm font-bold text-white transition-all hover:-translate-y-1 hover:bg-teal"
+            >
+              View selected work
+              <FiArrowDownRight className="transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+            </button>
+            <a
+              href="mailto:rohitsingha.bca@gmail.com"
+              className="inline-flex items-center gap-3 rounded-full border border-slate-300 bg-white px-6 py-3.5 text-sm font-bold text-ink transition-all hover:-translate-y-1 hover:border-teal"
+            >
+              Start a conversation
+              <FiArrowUpRight />
+            </a>
+          </div>
+
+          <div className="mt-12 grid max-w-xl grid-cols-3 border-t border-slate-200 pt-6">
+            <div>
+              <p className="font-display text-2xl font-extrabold text-ink">4+</p>
+              <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-slate-500">Projects</p>
+            </div>
+            <div className="border-l border-slate-200 pl-5">
+              <p className="font-display text-2xl font-extrabold text-ink">MERN</p>
+              <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-slate-500">Stack</p>
+            </div>
+            <div className="border-l border-slate-200 pl-5">
+              <p className="font-display text-2xl font-extrabold text-ink">BCA</p>
+              <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-slate-500">Graduate</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="relative mx-auto w-full max-w-[470px]">
+          <div className="absolute -inset-5 rounded-[2.25rem] border border-teal/15 rotate-3" />
+          <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-navy shadow-[0_28px_70px_rgba(16,36,62,0.18)]">
+            <img
+              src={pic}
+              alt="Rohit Singha"
+              className="h-full w-full object-cover object-top"
+            />
+            <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-navy/80 to-transparent" />
+            <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between rounded-2xl border border-white/20 bg-navy/75 px-5 py-4 text-white backdrop-blur-md">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-white/60">Based in</p>
+                <p className="mt-1 font-display font-bold">India</p>
+              </div>
+              <span className="grid h-9 w-9 place-items-center rounded-full bg-coral text-navy">
+                <FiCheckCircle size={16} />
+              </span>
+            </div>
+          </div>
+        </div>
       </section>
-      <img
-        id="pic"
-        src={"https://cdn-icons-png.flaticon.com/512/3242/3242257.png"}
-        alt="Rohit Singha"
-        className="w-1/4 object-contain"
-      />
     </main>
   );
 }

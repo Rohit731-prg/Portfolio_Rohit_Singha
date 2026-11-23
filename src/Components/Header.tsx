@@ -1,68 +1,97 @@
-import { useRef } from "react";
-import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
-import pic from '../assets/pic.png';
+import { useEffect, useState } from "react";
+import { FiMenu, FiX } from "react-icons/fi";
+import pic from "../assets/pic.png";
 
-interface NavArr {
-  id: number;
-  name: string;
-  link: string;
-}
+const navItems = [
+  { name: "About", link: "section2" },
+  { name: "Skills", link: "section3" },
+  { name: "Projects", link: "section4" },
+  { name: "Contact", link: "section5" },
+];
 
 function Header() {
-  const navItemsRef = useRef<HTMLButtonElement[]>([]);
-  const logoRef = useRef<HTMLDivElement>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-  const navber: NavArr[] = [
-    { id: 1, name: "Home", link: "section1" },
-    { id: 2, name: "About", link: "section2" },
-    { id: 3, name: "Skills", link: "section3" },
-    { id: 4, name: "Projects", link: "section4" },
-    { id: 5, name: "Contact", link: "section5" },
-  ];
-
-  const scrollToView = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
-  useGSAP(() => {
-    const tl = gsap.timeline({ defaults: { duration: 1.5, ease: "power2.out" } });
-
-    tl.from(logoRef.current, {
-      y: -20,
-      opacity: 0,
-    })
-    .from(navItemsRef.current, {
-      y: -10,
-      opacity: 0,
-      stagger: 0.1,
-    }, "-=1");
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const scrollToView = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    setMenuOpen(false);
+  };
+
   return (
-    <header className="font-inter bg-primary px-6 md:px-10 py-4 flex items-center justify-between text-white border-b-[2px] border-gray-600 sticky top-0 z-50">
-      <div ref={logoRef} className="flex items-center gap-3">
-        <img src={pic} alt="Logo" className="w-8 h-8 object-cover bg-white rounded-full" />
-        <p className="font-bold text-base md:text-lg">Rohit's Portfolio</p>
+    <header
+      className={`nav-glass sticky top-0 z-50 border-b transition-all ${
+        scrolled ? "border-slate-200 shadow-sm" : "border-transparent"
+      }`}
+    >
+      <div className="section-shell h-[72px] flex items-center justify-between">
+        <button
+          onClick={() => scrollToView("section1")}
+          className="flex items-center gap-3 text-left"
+          aria-label="Go to home"
+        >
+          <img
+            src={pic}
+            alt=""
+            className="h-10 w-10 rounded-full object-cover object-top ring-2 ring-white"
+          />
+          <div>
+            <p className="font-display text-sm font-extrabold leading-none text-ink">Rohit Singha</p>
+            <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-teal">
+              Full-Stack Developer
+            </p>
+          </div>
+        </button>
+
+        <nav className="hidden items-center gap-8 md:flex" aria-label="Main navigation">
+          {navItems.map((item) => (
+            <button
+              key={item.link}
+              onClick={() => scrollToView(item.link)}
+              className="text-sm font-semibold text-slate-600 transition-colors hover:text-teal"
+            >
+              {item.name}
+            </button>
+          ))}
+          <button
+            onClick={() => scrollToView("section5")}
+            className="rounded-full bg-navy px-5 py-2.5 text-sm font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-teal"
+          >
+            Let&apos;s talk
+          </button>
+        </nav>
+
+        <button
+          onClick={() => setMenuOpen((open) => !open)}
+          className="grid h-10 w-10 place-items-center rounded-full border border-slate-200 text-ink md:hidden"
+          aria-expanded={menuOpen}
+          aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+        >
+          {menuOpen ? <FiX size={20} /> : <FiMenu size={20} />}
+        </button>
       </div>
 
-      <nav className="hidden sm:flex flex-row gap-4 md:gap-6 text-sm md:text-base">
-        {navber.map((item, i) => (
-          <button
-            key={item.id}
-            ref={(el) => {
-              if (el) navItemsRef.current[i] = el;
-            }}
-            onClick={() => scrollToView(item.link)}
-            className="hover:text-gray-300 transition-colors duration-200"
-          >
-            {item.name}
-          </button>
-        ))}
-      </nav>
+      {menuOpen && (
+        <nav className="border-t border-slate-200 bg-paper px-4 py-4 md:hidden" aria-label="Mobile navigation">
+          <div className="section-shell flex flex-col !w-full gap-1">
+            {navItems.map((item) => (
+              <button
+                key={item.link}
+                onClick={() => scrollToView(item.link)}
+                className="rounded-lg px-3 py-3 text-left text-sm font-bold text-slate-700 hover:bg-mist"
+              >
+                {item.name}
+              </button>
+            ))}
+          </div>
+        </nav>
+      )}
     </header>
   );
 }
