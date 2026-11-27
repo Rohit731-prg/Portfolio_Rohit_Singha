@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { FiMenu, FiX } from "react-icons/fi";
+import { FiFileText, FiMenu, FiX } from "react-icons/fi";
 import pic from "../assets/pic.png";
 
 const navItems = [
@@ -65,6 +65,15 @@ function Header() {
           >
             Let&apos;s talk
           </button>
+          <a
+            href="https://drive.google.com/file/d/16MljKOd5-6ONeZJg3pae71cYcuNwrAdh/view"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 text-sm font-bold text-ink transition-colors hover:text-teal"
+          >
+            Resume
+            <FiFileText />
+          </a>
         </nav>
 
         <button

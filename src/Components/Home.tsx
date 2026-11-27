@@ -1,4 +1,4 @@
-import { FiArrowDownRight, FiArrowUpRight, FiCheckCircle } from "react-icons/fi";
+import { FiArrowDownRight, FiArrowUpRight, FiCheckCircle, FiFileText } from "react-icons/fi";
 import pic from "../assets/pic.png";
 
 function Home() {
@@ -6,7 +6,7 @@ function Home() {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
 
   return (
-    <main id="section1" className="hero-grid overflow-hidden border-b border-slate-200/70">
+    <section id="section1" className="hero-grid overflow-hidden border-b border-slate-200/70">
       <section className="section-shell grid min-h-[calc(100vh-72px)] items-center gap-12 py-16 lg:grid-cols-[1.15fr_0.85fr] lg:py-20">
         <div className="max-w-3xl">
           <div className="mb-7 flex items-center gap-3">
@@ -18,13 +18,14 @@ function Home() {
 
           <p className="mb-3 text-lg font-semibold text-teal">Hello, I&apos;m Rohit.</p>
           <h1 className="font-display text-[clamp(3rem,7vw,6.25rem)] font-extrabold leading-[0.95] tracking-[-0.065em] text-ink">
-            I build digital
+            I build web products
             <br />
-            <span className="text-teal">experiences.</span>
+            <span className="text-teal">that make work simpler.</span>
           </h1>
           <p className="mt-7 max-w-xl text-lg leading-8 text-slate-600">
-            Full-stack MERN developer crafting reliable, high-performance web applications
-            with thoughtful interfaces and scalable backend systems.
+            I&apos;m a full-stack developer who enjoys turning real workflows into clear,
+            reliable web products. As an MCA student, I&apos;m also beginning to explore
+            data science and machine learning through academic study.
           </p>
 
           <div className="mt-9 flex flex-wrap gap-3">
@@ -42,20 +43,33 @@ function Home() {
               Start a conversation
               <FiArrowUpRight />
             </a>
+            <a
+              href="https://drive.google.com/file/d/16MljKOd5-6ONeZJg3pae71cYcuNwrAdh/view"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-3 rounded-full border border-slate-300 px-6 py-3.5 text-sm font-bold text-ink transition-all hover:-translate-y-1 hover:border-teal hover:text-teal"
+            >
+              Resume
+              <FiFileText />
+            </a>
           </div>
 
-          <div className="mt-12 grid max-w-xl grid-cols-3 border-t border-slate-200 pt-6">
+          <div className="mt-12 grid max-w-xl grid-cols-2 gap-y-6 border-t border-slate-200 pt-6 sm:grid-cols-4">
             <div>
-              <p className="font-display text-2xl font-extrabold text-ink">4+</p>
-              <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-slate-500">Projects</p>
+              <p className="font-display text-2xl font-extrabold text-ink">04</p>
+              <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-slate-500">Featured projects</p>
             </div>
-            <div className="border-l border-slate-200 pl-5">
+            <div className="sm:border-l sm:border-slate-200 sm:pl-5">
               <p className="font-display text-2xl font-extrabold text-ink">MERN</p>
               <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-slate-500">Stack</p>
             </div>
-            <div className="border-l border-slate-200 pl-5">
+            <div className="sm:border-l sm:border-slate-200 sm:pl-5">
               <p className="font-display text-2xl font-extrabold text-ink">BCA</p>
               <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-slate-500">Graduate</p>
+            </div>
+            <div className="sm:border-l sm:border-slate-200 sm:pl-5">
+              <p className="font-display text-2xl font-extrabold text-ink">MCA</p>
+              <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-slate-500">Student</p>
             </div>
           </div>
         </div>
@@ -81,7 +95,7 @@ function Home() {
           </div>
         </div>
       </section>
-    </main>
+    </section>
   );
 }
 
