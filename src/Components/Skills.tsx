@@ -2,11 +2,13 @@ import {
   FaGithub,
   FaNodeJs,
   FaReact,
-  FaPython
+  FaPython,
+  FaBrain,
+  FaDocker
 } from "react-icons/fa";
 import { BiLogoPostgresql } from "react-icons/bi";
 import { DiJavascript } from "react-icons/di";
-import { SiExpress, SiMongodb, SiTypescript, SiFastapi } from "react-icons/si";
+import { SiExpress, SiMongodb, SiTypescript, SiFastapi, SiOpenai, SiLangchain, SiRender, SiVercel, SiFineco } from "react-icons/si";
 import { RiTailwindCssFill } from "react-icons/ri";
 
 const skillLists = [
@@ -20,6 +22,15 @@ const skillLists = [
   { icon: <BiLogoPostgresql />, name: "PostgreSQL" },
   { icon: <SiFastapi />, name: "FastAPI" },
   { icon: <RiTailwindCssFill />, name: "Tailwind CSS" },
+  // --- AI / RAG - Your Premium Stack ---
+  { icon: <SiOpenai />, name: "OpenAI API" },
+  { icon: <SiLangchain />, name: "LangChain" },
+  { icon: <SiFineco />, name: "Pinecone / ChromaDB" },
+  { icon: <FaBrain />, name: "RAG Systems" },
+  // --- Deployment - Your Differentiator ---
+  { icon: <FaDocker />, name: "Docker" },
+  { icon: <SiVercel />, name: "Vercel" },
+  { icon: <SiRender />, name: "Render" },
   { icon: <FaGithub />, name: "Git & GitHub" },
 ];
 

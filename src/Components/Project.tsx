@@ -23,48 +23,61 @@ interface ProjectSchema {
   name: string;
   type: string;
   description: string;
+  result: string;
   skills: string[];
   images: string[];
   link?: string;
   live: string;
+  demo?: string;
+  badge?: string;
 }
 
 const Project = () => {
   const projectInfo: ProjectSchema[] = [
     {
       name: "Progressive Electrical",
-      type: "Freelance client website",
-      description: "Created a company website showcasing licensed electrical contracting, HT/LT infrastructure, transformer services, and turnkey solar EPC across Kolkata and North 24 Parganas.",
-      skills: [],
+      type: "Freelance client website • Paid Project",
+      description: "Company website for a licensed electrical contractor. Showcases HT/LT infrastructure, transformer services, and turnkey solar EPC across Kolkata and North 24 Parganas — so customers can trust and contact them in 1 click.",
+      result: "Result: Real business now has a professional online presence to win enquiries.",
+      skills: ["React", "Tailwind CSS", "Vercel"],
       images: [],
       live: "https://progressive-electrical.vercel.app/",
+      badge: "PAID CLIENT",
     },
     {
       name: "Collaborative Assessment Platform",
-      type: "Full-stack web application",
-      description: "A real-time platform for group assessments, with collaborative messaging and AI-assisted study features.",
-      skills: ["React", "Node.js", "Socket.io", "MongoDB", "TypeScript", "Generative AI", "RAG"],
+      type: "Full-stack web app + RAG Assistant",
+      description: "Real-time platform for group assessments with collaborative messaging. AI assistant answers study questions from uploaded docs with sources shown — not generic ChatGPT answers.",
+      result: "Result: Students get instant, source-backed answers from their own study material.",
+      skills: ["React", "Node.js", "Socket.io", "MongoDB", "TypeScript", "RAG", "OpenAI", "Docker"],
       images: [ass_image1, ass_image2, ass_image3, ass_image4, ass_image5, ass_image6],
       link: "https://github.com/Rohit731-prg/Real-Time-Collaborative-Assessment-Platform",
       live: "https://real-time-collaborative-assessment-fh83.onrender.com/",
+      demo: "Demo Login: demo@test.com / demo1234 — Server may take 30s to wake up on Render",
+      badge: "RAG • AI",
+    },
+    {
+      name: "SmartKhata",
+      type: "Web app for small shops",
+      description: "Retail management for small and mid-sized shops — inventory, customer billing, and AI-assisted business insights. Built for shop owners who need khata in English, not in a notebook.",
+      result: "Result: Shop can track stock, billing & profit in one dashboard.",
+      skills: ["React", "Express", "TypeScript", "Node.js", "Tailwind CSS", "Generative AI"],
+      images: [SK_image1, SK_image2, SK_image3],
+      link: "https://github.com/Rohit731-prg/SmartKhata",
+      live: "https://smartkhata-1.onrender.com/",
+      demo: "Demo Login: demo@test.com / demo1234 — Uses dummy data only",
+      badge: "FOR SMALL BUSINESS",
     },
     {
       name: "SpentSmart",
       type: "Web application",
-      description: "A personal finance and investment tracker with portfolio monitoring, spending analytics, and AI-assisted insights.",
-      skills: ["React", "TypeScript", "Python", "FastAPI", "Tailwind CSS", "Zustand", "Generative AI"],
+      description: "Personal finance tracker with portfolio monitoring, spending analytics, and AI-assisted insights that explain your spending in plain language.",
+      result: "Result: Users see where money goes + get AI summary every month.",
+      skills: ["React", "TypeScript", "Python", "FastAPI", "Tailwind CSS", "Generative AI"],
       images: [SS_image1, SS_image2, SS_image3, SS_image4],
       link: "https://github.com/Rohit731-prg/SpentSmart",
       live: "https://spentsmart-client.onrender.com/",
-    },
-    {
-      name: "SmartKhata",
-      type: "Web application",
-      description: "A retail management platform for small and mid-sized shops, covering inventory, customer billing, and AI-assisted business insights.",
-      skills: ["React", "Express", "TypeScript", "Node.js", "Tailwind CSS", "Zustand", "Generative AI"],
-      images: [SK_image1, SK_image2, SK_image3],
-      link: "https://github.com/Rohit731-prg/SmartKhata",
-      live: "https://smartkhata-1.onrender.com/",
+      demo: "Demo Login: demo@test.com / demo1234",
     },
   ];
 
@@ -84,7 +97,8 @@ const Project = () => {
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div>
             <p className="eyebrow">Selected work</p>
-            <h2 className="section-title">A few projects I&apos;ve worked on.</h2>
+            <h2 className="section-title">Products I&apos;ve shipped for real users.</h2>
+            <p className="mt-3 max-w-xl text-sm leading-6 text-slate-600">MERN dashboards + RAG assistants — all deployed with Docker on Render / Vercel, not just localhost demos.</p>
           </div>
           <a
             href="https://github.com/Rohit731-prg"
@@ -143,9 +157,18 @@ const Project = () => {
               )}
 
               <div className="p-6 sm:p-7">
-                <p className="text-xs font-bold uppercase tracking-[0.12em] text-teal">{project.type}</p>
+                <div className="flex flex-wrap items-center gap-2">
+                  <p className="text-xs font-bold uppercase tracking-[0.12em] text-teal">{project.type}</p>
+                  {project.badge && (
+                    <span className="rounded-full bg-teal/10 px-2.5 py-1 text-xs font-extrabold tracking-wider text-teal">{project.badge}</span>
+                  )}
+                </div>
                 <h3 className="mt-2 font-display text-2xl font-extrabold text-ink">{project.name}</h3>
                 <p className="mt-4 text-sm leading-7 text-slate-600">{project.description}</p>
+                <p className="mt-3 rounded-lg bg-mist px-3 py-2 text-sm font-semibold text-ink">{project.result}</p>
+                {project.demo && (
+                  <p className="mt-3 text-xs font-semibold text-slate-500">{project.demo}</p>
+                )}
                 <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-slate-100 pt-5">
                   <a
                     href={project.live}
